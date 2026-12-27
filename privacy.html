@@ -10,18 +10,17 @@
 <meta property="og:description" content="챗봇이 무엇을 얼마 동안 두는지, AI에 무엇을 보내는지 적었습니다.">
 <meta property="og:image" content="https://chunwol.github.io/dmu-chat/img/og.png">
 <link rel="canonical" href="https://chunwol.github.io/dmu-chat/privacy.html">
-<meta name="theme-color" content="#eef2ff">
-<link rel="icon" href="icon.svg?v=c63dab6c" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg?v=20261227" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=259c3633">
+<link rel="stylesheet" href="style.css?v=20261227">
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="privacy.html#main">본문으로 가기</a>
-<header class="top"><div><a class="name" href="./"><img src="icon.svg?v=c63dab6c" width="26" height="26" alt="">동양미래대 AI</a><nav aria-label="홈페이지 메뉴"><a href="tour.html">기능</a><a href="guide.html">사용법</a><a href="privacy.html" aria-current=page>개인정보</a><a href="qna.html">Q&amp;A</a><a class="try" href="https://naco.kro.kr/">챗봇 열기</a></nav></div></header>
-<main id="main" class="doc glass">
+<header class="top"><div><a class="name" href="./"><img src="icon.svg?v=20261227" width="26" height="26" alt="">동양미래대 AI</a><nav aria-label="홈페이지 메뉴"><a href="tour.html">기능</a><a href="guide.html">사용법</a><a href="privacy.html" aria-current="page">개인정보</a><a href="qna.html">Q&amp;A</a><a class="try" href="https://naco.kro.kr/">챗봇 열기</a></nav></div></header>
+
+<main id="main" class="doc">
 <h1 id="개인정보">개인정보</h1>
 <p>2026년 12월 27일 기준으로 챗봇이 실제로 하는 일을 적었습니다. 학교의 검토를 받은 처리방침은 아닙니다.</p>
 <h2 id="로그인하지-않고-물을-때">로그인하지 않고 물을 때</h2>
@@ -53,6 +52,69 @@
 </tbody>
 </table></div>
 <h2 id="학교-계정을-연결할-때">학교 계정을 연결할 때</h2>
+<figure class="diagram">
+  <h3 class="diagram-title">학교 계정 연결 시 20분 메모리 경계와 개인정보 분리</h3>
+  <div class="diagram-scroll"><svg viewBox="0 0 920 264" role="img" aria-labelledby="diag-priv-title diag-priv-desc">
+    <title id="diag-priv-title">학교 계정 연결 시 20분 메모리 경계와 개인정보 분리</title>
+    <desc id="diag-priv-desc">브라우저 로그인 시 비밀번호는 DB에 저장하지 않고 1회 사용 후 폐기하며, 포털 토큰만 서버 RAM에 20분 TTL로 보관합니다. AI 전달 전 이름과 학번 등을 마스킹하고 내부 Gemma 4와 90일 감사 로그로 분리합니다.</desc>
+    <defs>
+      <marker id="arr-priv-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#575B5F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="arr-priv-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1b3668" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Zone 1: Browser -->
+    <line x1="16" y1="26" x2="216" y2="26" stroke="#D8DCE0" stroke-width="1.5"/>
+    <text x="16" y="48" font-size="13" font-weight="700" fill="#575B5F">사용자 브라우저</text>
+    <circle cx="24" cy="134" r="4.5" fill="#111111"/>
+    <text x="38" y="139" font-size="15" font-weight="700" fill="#111111">학교 포털 로그인</text>
+    <text x="38" y="161" font-size="13" fill="#575B5F">비밀번호 1회 인증 후 폐기</text>
+    <text x="38" y="181" font-size="13" font-weight="600" fill="#1b3668">비밀번호 DB 미저장</text>
+
+    <!-- Vertical boundary 1 -->
+    <line x1="238" y1="20" x2="238" y2="248" stroke="#D8DCE0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="204" y1="134" x2="270" y2="134" stroke="#1b3668" stroke-width="2" marker-end="url(#arr-priv-navy)"/>
+
+    <!-- Zone 2: Ephemeral Server RAM (Focal 20m TTL Boundary) -->
+    <line x1="260" y1="26" x2="634" y2="26" stroke="#1b3668" stroke-width="2"/>
+    <text x="260" y="48" font-size="13" font-weight="700" fill="#1b3668">서버 메모리 경계 (20분 TTL · 디스크 미저장)</text>
+
+    <circle cx="282" cy="134" r="5" fill="#1b3668"/>
+    <text x="296" y="139" font-size="15" font-weight="700" fill="#111111">포털 토큰 RAM 보관</text>
+    <text x="296" y="161" font-size="13" fill="#575B5F">20분 미사용 시 자동 삭제</text>
+    <text x="296" y="181" font-size="13" fill="#575B5F">연결 해제·탭 종료 시 삭제</text>
+
+    <line x1="452" y1="134" x2="478" y2="134" stroke="#1b3668" stroke-width="2" marker-end="url(#arr-priv-navy)"/>
+
+    <circle cx="490" cy="134" r="5" fill="#1b3668"/>
+    <text x="504" y="139" font-size="15" font-weight="700" fill="#1b3668">AI 전달 전 마스킹</text>
+    <text x="504" y="161" font-size="13" fill="#575B5F">이름·학번·주민번호 제외</text>
+    <text x="504" y="181" font-size="13" fill="#575B5F">과목별 성적 미전달</text>
+
+    <!-- Vertical boundary 2 -->
+    <line x1="654" y1="20" x2="654" y2="248" stroke="#D8DCE0" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Zone 3: Local LLM & 90-day Masked Audit Log -->
+    <line x1="674" y1="26" x2="904" y2="26" stroke="#D8DCE0" stroke-width="1.5"/>
+    <text x="674" y="48" font-size="13" font-weight="700" fill="#575B5F">분리 처리 및 감사 기록</text>
+
+    <path d="M 642 134 L 666 134 L 666 102 L 692 102" fill="none" stroke="#1b3668" stroke-width="2" marker-end="url(#arr-priv-navy)"/>
+    <circle cx="702" cy="102" r="4.5" fill="#1b3668"/>
+    <text x="714" y="107" font-size="15" font-weight="700" fill="#111111">내부 AI (Gemma 4)</text>
+    <text x="714" y="128" font-size="13" fill="#575B5F">가린 질문·최소 조건만 전달</text>
+    <text x="714" y="146" font-size="13" fill="#575B5F">외부 AI 서버 전송 안 함</text>
+
+    <path d="M 666 134 L 666 196 L 692 196" fill="none" stroke="#575B5F" stroke-width="1.5" marker-end="url(#arr-priv-muted)"/>
+    <circle cx="702" cy="196" r="4" fill="#575B5F"/>
+    <text x="714" y="201" font-size="15" font-weight="700" fill="#111111">90일 감사 로그</text>
+    <text x="714" y="222" font-size="13" fill="#575B5F">가린 질문·출처·소요 시간 기록</text>
+    <text x="714" y="240" font-size="13" fill="#575B5F">조회 기록·서명 그림은 미기록</text>
+  </svg></div>
+</figure>
+
 <div class="wide" tabindex="0"><table>
 <thead>
 <tr>
@@ -98,14 +160,14 @@
 <p>이 챗봇은 학교 승인을 받기 전의 시험 운영입니다. 공식으로 쓰려면 자료를 모으는 범위, 질문과 제출 기록을 두는 기간, 서버를 어디에 둘지, 전자 서명을 인정할지를 학교가 정해야 합니다.</p>
 <p>내 질문 기록을 지우고 싶거나 가려야 할 내용이 답변에 나왔다면 <a href="mailto:chunwol@kakao.com">chunwol@kakao.com</a>으로 알려 주세요.</p>
 </main>
-<footer class="end">
 
+<footer class="end">
   <div class="small">
     <nav aria-label="연락처"><a href="mailto:chunwol@kakao.com">chunwol@kakao.com</a><a href="https://chunwol.github.io/projects/dmu-chatbot/">만든 과정</a></nav>
     <span>© 2026 <a href="https://chunwol.github.io/">임석현 (Chunwol)</a></span>
     <span>동양미래대학교의 공식 서비스가 아닙니다. 답변에 쓰인 학교 문서의 저작권은 학교에 있습니다. 로그인한 화면의 이름, 과목, 성적은 모두 지어낸 예시입니다.</span>
   </div>
 </footer>
-<script type="module" src="wave.js?v=92073340"></script>
+<script>const topBar=document.querySelector('.top');if(topBar){const sync=()=>topBar.classList.toggle('is-scrolled',scrollY>8);sync();addEventListener('scroll',sync,{passive:true})}</script>
 </body>
 </html>
